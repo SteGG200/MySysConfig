@@ -17,6 +17,7 @@ $SYSTEM_UTILS = @(
 
 # Development tools
 $DEV_TOOLS = @(
+	'vscode'
 	'neovim'
 	'mingw-winlibs-llvm-msvcrt'
 	'python'
@@ -24,6 +25,7 @@ $DEV_TOOLS = @(
 	'pnpm'
 	'go'
 	'golangci-lint'
+	'rustup-gnu'
 )
 
 # Fonts
