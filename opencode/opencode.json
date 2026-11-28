@@ -6,36 +6,33 @@
 		".cursor/rules/*.md"
 	],
 	"lsp": true,
-	"permission": {
-		"edit": "ask",
-		"bash": {
-			"*": "ask",
-			"grep *": "allow",
-			"mkdir *": "allow"
-		}
-	},
+	"permissions": [
+		{ "action": "edit", "resource": "*", "effect": "ask" },
+		{ "action": "shell", "resource": "*", "effect": "ask" },
+		{ "action": "shell", "resource": "grep *", "effect": "allow" },
+		{ "action": "shell", "resource": "mkdir *", "effect": "allow" }
+	],
 	"mcp": {
-		"ida": {
-			"enabled": true,
-			"type": "local",
-			"command": ["uvx", "--with", "mcp<2", "ida-pro-mcp"]
-		},
-		"git": {
-			"enabled": true,
-			"type": "local",
-			"command": ["uvx", "--with", "mcp<2", "mcp-server-git"]
-		},
-		"context7": {
-			"type": "local",
-			"command": [
-				"npx",
-				"-y",
-				"@upstash/context7-mcp",
-				"--api-key",
-				"{env:CONTEXT7_API_KEY}"
-			],
-			"enabled": true
+		"servers": {
+			"ida": {
+				"type": "local",
+				"command": ["uvx", "--with", "mcp<2", "ida-pro-mcp"]
+			},
+			"git": {
+				"type": "local",
+				"command": ["uvx", "--with", "mcp<2", "mcp-server-git"]
+			},
+			"context7": {
+				"type": "local",
+				"command": [
+					"npx",
+					"-y",
+					"@upstash/context7-mcp",
+					"--api-key",
+					"{env:CONTEXT7_API_KEY}"
+				]
+			}
 		}
 	},
-	"plugin": ["@mohak34/opencode-notifier"]
+	"plugins": ["@mohak34/opencode-notifier"]
 }
