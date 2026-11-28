@@ -52,7 +52,7 @@ Conflicts resolved:
    - Focus on what changed and why, not on how.
    - Only include the "Conflicts resolved" section if the default message lists conflicted files. Briefly describe the resolution for each, inferring it from the staged diff. Do not invent reasons you cannot see in the diff.
    - If a ticket or issue number appears in the commit messages, include it at the end (e.g. `Refs: #123`).
-   - Use git mcp instead of command shell
+   - Use tools of git mcp server instead of command shell git
    - Do not stage any more file
    - Distinguish between AI instructions, agent skill or prompt files and documentation files of the project. Below are common name of them
      - AI intructions, agents skill or prompt files: `.github/copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, `*.prompt.md`, `.rules`
