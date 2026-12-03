@@ -1,2 +1,3 @@
 export XCURSOR_SIZE=24
 export CLIPHIST_MAX_ITEMS=20
+export EDITOR=nvim
