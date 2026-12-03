@@ -1,5 +1,5 @@
 configuration {
-	modes: "drun,window,run,emoji,power-menu:~/.local/bin/rofi-power-menu";
+	modes: "drun,window,run,emoji,power-menu:~/.local/bin/rofi-power-menu,clipboard:~/.local/bin/rofi-clipboard-menu";
 	icon-theme: "Papirus-Dark";
 	show-icons: true;
 	font: "JetBrainsMono Nerd Font Medium 12";
