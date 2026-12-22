@@ -16,11 +16,16 @@
 		"servers": {
 			"ida": {
 				"type": "local",
-				"command": ["uvx", "--with", "mcp<2", "ida-pro-mcp"]
+				"command": [
+					"uvx",
+					"--from",
+					"git+https://github.com/mrexodia/ida-pro-mcp@main",
+					"ida-pro-mcp"
+				]
 			},
 			"git": {
 				"type": "local",
-				"command": ["uvx", "--with", "mcp<2", "mcp-server-git"]
+				"command": ["uvx", "mcp-server-git"]
 			},
 			"context7": {
 				"type": "local",
@@ -31,8 +36,23 @@
 					"--api-key",
 					"{env:CONTEXT7_API_KEY}"
 				]
+			},
+			"gdb": {
+				"type": "local",
+				"command": [
+					"uvx",
+					"--with",
+					"mcp<2",
+					"--from",
+					"git+https://github.com/Ipiano/gdb-mcp@master",
+					"gdb-mcp-server"
+				]
+			},
+			"pwndbg": {
+				"type": "local",
+				"command": ["uvx", "pwndbg-mcp", "--transport", "stdio"]
 			}
 		}
 	},
-	"plugins": ["@mohak34/opencode-notifier"]
+	"plugins": ["@mohak34/opencode-notifier", "@slkiser/opencode-quota"]
 }
