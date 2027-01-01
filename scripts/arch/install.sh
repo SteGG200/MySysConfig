@@ -118,6 +118,9 @@ install_packages "${HYPRLAND_UTILS[@]}"
 echo "Installing development tools..."
 install_packages "${DEV_TOOLS[@]}"
 
+echo "Installing AI tools..."
+install_packages "${AI_TOOLS[@]}"
+
 echo "Installing input method..."
 install_packages "${INPUT_METHOD[@]}"
 
@@ -132,6 +135,30 @@ install_packages "${THEMES[@]}"
 
 echo "Pruning unnecessary packages..."
 prune_packages
+
+shopt -s dotglob nullglob
+local_bins=($PWD/bin/*)
+shopt -u dotglob nullglob
+target_local_bin="$HOME/.local/bin"
+echo "Installing local binaries..."
+if [ ! -e $target_local_bin ]; then
+	mkdir -p $target_local_bin
+fi
+
+for bin in "${local_bins[@]}"; do
+	bin_name=$(basename $bin)
+	bin_name_no_ext="${bin_name%%.*}"
+	target_bin="$target_local_bin/$bin_name_no_ext"
+	if [ -e $target_bin ] && [ ! -L $target_bin ]; then
+		echo "Backing up existing binary $bin_name..."
+		mv $target_bin "${target_bin}_backup"
+	fi
+
+	if [ ! -e $target_bin ]; then
+		echo "Installing binary $bin_name..."
+		ln -s $bin $target_bin
+	fi
+done
 
 # Start custom services
 echo "Starting installed system services..."
