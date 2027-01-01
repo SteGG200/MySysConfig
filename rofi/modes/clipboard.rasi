@@ -1,0 +1,18 @@
+@import "../theme.rasi"
+
+window {
+    width: 720px;
+}
+
+entry {
+    placeholder: "Filter history...";
+}
+
+listview {
+    lines:     10;
+    scrollbar: true;
+}
+
+element-icon {
+    enabled: false;
+}

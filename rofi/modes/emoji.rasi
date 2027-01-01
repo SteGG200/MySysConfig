@@ -1,0 +1,23 @@
+@import "../theme.rasi"
+
+window {
+    width: 680px;
+}
+
+inputbar {
+    children: [prompt, entry];
+}
+
+entry {
+    placeholder: "Search emoji...";
+}
+
+listview {
+    columns:   2;
+    lines:     8;
+    scrollbar: false;
+}
+
+element-icon {
+    enabled: false;
+}

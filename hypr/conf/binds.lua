@@ -20,9 +20,9 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("wayle panel restart"))
 
 -- Menu
 hl.bind("ALT + Space", hl.dsp.exec_cmd(programs.menu .. "drun"))
-hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd(programs.menu .. "emoji"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(programs.menu .. "clipboard"))
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(programs.menu .. "power-menu"))
+hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd(programs.menu .. "emoji -theme ~/.config/rofi/modes/emoji.rasi"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(programs.menu .. "clipboard -theme ~/.config/rofi/modes/clipboard.rasi"))
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(programs.menu .. "power-menu -theme ~/.config/rofi/modes/power-menu.rasi"))
 
 -- Move focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))

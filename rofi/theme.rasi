@@ -1,149 +1,197 @@
 /**
- * Catppuccin Mocha Blue Accent theme for Rofi
- * Same UI layout as first version with Catppuccin colors
+ * Catppuccin Mocha Blue theme for Rofi
+ * Flat command-palette design per SPEC.md
  */
 
 * {
-	/* Catppuccin Mocha Colors */
-	base: #1e1e2e;
-	mantle: #181825;
-	crust: #11111b;
-	text: #cdd6f4;
-	subtext0: #a6adc8;
-	subtext1: #bac2de;
-	surface0: #313244;
-	surface1: #45475a;
-	surface2: #585b70;
-	overlay0: #6c7086;
-	overlay1: #7f849c;
-	overlay2: #9399b2;
-	blue: #89b4fa;
-	blue-alt: #6c7ec7;
-	lavender: #b4befe;
-	sapphire: #74c7ec;
-	sky: #89dceb;
-	teal: #94e2d5;
-	green: #a6e3a1;
-	yellow: #f9e2af;
-	peach: #fab387;
-	maroon: #eba0ac;
-	red: #f38ba8;
-	mauve: #cba6f7;
-	pink: #f5c2e7;
-	flamingo: #f2cdcd;
-	rosewater: #f5e0dc;
-	
-	/* Global Properties */
-	background-color: @base;
-	text-color: @text;
-	
-	margin: 0;
-	padding: 0;
-	spacing: 0;
+    /* Catppuccin Mocha — official tokens only */
+    crust:      #11111b;
+    mantle:     #181825;
+    base:       #1e1e2e;
+    surface0:   #313244;
+    surface1:   #45475a;
+    text:       #cdd6f4;
+    subtext0:   #a6adc8;
+    overlay2:   #9399b2;
+    blue:       #89b4fa;
+    teal:       #94e2d5;
+    red:        #f38ba8;
+    yellow:     #f9e2af;
+
+    /* Derived alpha tokens */
+    border-blue: rgba(137, 180, 250, 0.67);
+    sel-bg:      rgba(137, 180, 250, 0.14);
+    active-bg:   rgba(148, 226, 213, 0.14);
+    urgent-bg:   rgba(243, 139, 168, 0.14);
+
+    /* Global reset — never opaque */
+    background-color: transparent;
+    text-color:       @text;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
 }
 
 window {
-	background-color: @base;
-	border: 2px;
-	border-color: @blue;
-	border-radius: 10px;
-	padding: 20px;
-	width: 40%;
-	transparency: "real";
+    location:         center;
+    width:            620px;
+    padding:          0px;
+    border:           2px;
+    border-color:     @border-blue;
+    border-radius:    10px;
+    background-color: @base;
+    transparency:     "real";
 }
 
 mainbox {
-	background-color: transparent;
-	children: [inputbar, message, listview];
-	spacing: 10px;
-	padding: 10px 0;
+    children: [inputbar, message, listview];
+    spacing:  0px;
 }
 
 inputbar {
-	background-color: @surface0;
-	border-radius: 12px;
-	border: 0;
-	padding: 0;
-	spacing: 0;
-	children: [prompt, entry];
+    children:     [prompt, entry, num-filtered-rows];
+    padding:      14px 18px;
+    spacing:      12px;
+    border:       0px 0px 1px 0px;
+    border-color: @surface0;
 }
 
 prompt {
-	background-color: @blue;
-	text-color: @base;
-	padding: 8px 16px;
-	border-radius: 12px 0 0 12px;
-	font: "JetBrainsMono Nerd Font Bold 12";
+    expand:         false;
+    text-color:     @blue;
+    font:           "JetBrainsMono Nerd Font SemiBold 11";
+    vertical-align: 0.5;
 }
 
 entry {
-	background-color: @surface0;
-	text-color: @text;
-	placeholder: "Search...";
-	placeholder-color: @subtext0;
-	padding: 8px 16px;
-	border-radius: 0 12px 12px 0;
+    expand:            true;
+    placeholder:       "Search...";
+    placeholder-color: @overlay2;
+    text-color:        @text;
+    font:              "JetBrainsMono Nerd Font Medium 13";
+    cursor:            text;
+    vertical-align:    0.5;
+}
+
+num-filtered-rows {
+    expand:         false;
+    text-color:     @overlay2;
+    font:           "JetBrainsMono Nerd Font Regular 10";
+    vertical-align: 0.5;
 }
 
 message {
-	background-color: transparent;
-	margin: 0 0 6px 0;
+    background-color: @mantle;
+    border:           0px 0px 1px 0px;
+    border-color:     @surface0;
+    padding:          10px 18px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color:       @subtext0;
+    font:             "JetBrainsMono Nerd Font Regular 11";
 }
 
 listview {
-	background-color: transparent;
-	lines: 8;
-	columns: 1;
-	fixed-height: true;
-	dynamic: true;
-	spacing: 6px;
-	scrollbar: true;
+    columns:      1;
+    lines:        8;
+    fixed-height: true;
+    dynamic:      true;
+    scrollbar:    false;
+    spacing:      2px;
+    padding:      8px 10px 10px 10px;
 }
 
 scrollbar {
-	background-color: @surface0;
-	handle-color: @blue;
-	handle-width: 4px;
-	border-radius: 6px;
-	margin: 0 2px;
+    background-color:       transparent;
+    handle-color:           @surface1;
+    handle-width:           3px;
+    handle-rounded-corners: true;
+    margin:                 0px 0px 0px 6px;
 }
 
 element {
-	background-color: transparent;
-	border-radius: 8px;
-	padding: 8px 12px;
-	spacing: 8px;
+    padding:       9px 12px;
+    spacing:       12px;
+    border-radius: 6px;
+    border:        0px 0px 0px 3px;
+    border-color:  transparent;
+    cursor:        pointer;
 }
 
-element normal.normal, element alternate.normal {
-	background-color: @surface0;
-	text-color: @text;
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text;
+    border-color:     transparent;
 }
 
 element selected.normal {
-	background-color: @blue-alt;
-	text-color: @text;
+    background-color: @sel-bg;
+    text-color:       @text;
+    border-color:     @blue;
+}
+
+element normal.active,
+element alternate.active {
+    background-color: transparent;
+    text-color:       @teal;
+    border-color:     transparent;
+}
+
+element selected.active {
+    background-color: @active-bg;
+    text-color:       @teal;
+    border-color:     @teal;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color: transparent;
+    text-color:       @red;
+    border-color:     transparent;
+}
+
+element selected.urgent {
+    background-color: @urgent-bg;
+    text-color:       @red;
+    border-color:     @red;
 }
 
 element-icon {
-	background-color: transparent;
-	size: 24px;
+    background-color: transparent;
+    size:             22px;
+    vertical-align:   0.5;
+    cursor:           inherit;
 }
 
 element-text {
-	background-color: transparent;
-	vertical-align: 0.5;
+    background-color: transparent;
+    text-color:       inherit;
+    highlight:        bold #89b4fa;
+    vertical-align:   0.5;
+    cursor:           inherit;
 }
 
-/* Button styling */
+element-text normal.active,
+element-text alternate.active,
+element-text selected.active,
+element-text normal.urgent,
+element-text alternate.urgent,
+element-text selected.urgent {
+    highlight: bold;
+}
+
 button {
-	background-color: @surface0;
-	text-color: @subtext0;
-	border-radius: 8px;
-	padding: 6px;
+    background-color: transparent;
+    text-color:       @subtext0;
+    border-radius:    6px;
+    padding:          6px 10px;
+    cursor:           pointer;
 }
 
 button selected {
-	background-color: @blue;
-	text-color: @base;
+    background-color: @sel-bg;
+    text-color:       @blue;
 }
