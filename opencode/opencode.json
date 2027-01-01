@@ -51,6 +51,10 @@
 			"pwndbg": {
 				"type": "local",
 				"command": ["uvx", "pwndbg-mcp", "--transport", "stdio"]
+			},
+			"graphify": {
+				"type": "local",
+				"command": ["graphify-mcp", "graphify-out/graph.json"]
 			}
 		}
 	},

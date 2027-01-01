@@ -2,6 +2,7 @@ wayle/**/schema.json
 wayle/runtime.toml
 wayle/tombi.toml
 
+graphify-out/
 
 fish/conf.d/secrets.fish
 
