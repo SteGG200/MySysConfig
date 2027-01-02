@@ -1,94 +1,98 @@
 # Dotfiles & System Setup
 
-Cross-platform dotfiles and bootstrap scripts for **Arch Linux** and **Windows**.
+Cross-platform dotfiles and setup scripts for **Arch Linux** and **Windows**. The repository keeps application configuration in one place and uses symbolic links to install it, so edits to the repository are reflected in the installed config.
 
-This repository manages editor, terminal, shell, and desktop configuration with a symlink-first workflow.
-
-## Supported Platforms
+## Supported platforms
 
 - Arch Linux
 - Windows
 
-## What This Repo Includes
+## Quick start
 
-- Shared Neovim configuration (`nvim/`)
-- Linux installer flow (`scripts/arch/`)
-- Windows installer flow (`scripts/windows/`)
-- Desktop/app configs (Hyprland, Kitty, Yazi, etc.)
-
-## Installation
+Run the installer from the repository root. Review the scripts before running them: they install packages, alter configuration links, and enable services.
 
 ### Arch Linux
-
-Run:
 
 ```bash
 ./scripts/arch/install.sh
 ```
 
-What it does (high-level):
-
-- Installs packages via `pacman` and `yay`
-- Symlinks managed configs into `~/.config`
-- Enables required services (for example `tailscaled`)
-
-Optional post-install:
+By default, the installer updates the system with `pacman -Syu`. To skip that update:
 
 ```bash
-chsh -s $(which fish)
+./scripts/arch/install.sh --no-update
 ```
+
+The installer uses `pacman` and `yay` to install packages, links the configured dotfiles into `~/.config`, links local utilities into `~/.local/bin`, and enables the configured system and user services. Existing non-symlink config paths are backed up before links are created. The managed config list and service lists are in [`scripts/arch/configurations.conf`](scripts/arch/configurations.conf); package groups are in [`scripts/arch/packages.conf`](scripts/arch/packages.conf).
+
+If you want Fish as your login shell after installation, set it with:
+
+```bash
+chsh -s "$(command -v fish)"
+```
+
+The repository's Typst package and `xdg-terminals.list` are linked separately by the Arch installer.
 
 ### Windows
 
-Before running the installer, allow script execution in an elevated PowerShell:
+If PowerShell blocks the installer, open an elevated PowerShell and allow locally created scripts to run:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
 ```
 
-Then run:
+Then, from the repository root, run:
 
 ```powershell
-./scripts/windows/install.ps1
+.\scripts\windows\install.ps1
 ```
 
-What it does (high-level):
+The installer uses Scoop to install packages, then links the shared Neovim configuration to `$env:LOCALAPPDATA\nvim` and the repository PowerShell profile to `$PROFILE`. Linking may use `gsudo` to create symbolic links.
 
-- Installs packages via `scoop`
-- Symlinks configs to targets such as `$env:LOCALAPPDATA\nvim` and `$PROFILE`
-- Uses elevated linking where required
+## What's included
 
-## Repo Structure
+- **Editor:** shared Neovim configuration, managed with `lazy.nvim` and pinned in `nvim/lazy-lock.json`.
+- **Desktop and input:** Hyprland, UWSM, Wayle, Fcitx5, Rofi, and desktop wallpapers.
+- **Shell and terminal:** Fish and Kitty.
+- **File management:** Yazi.
+- **Application integrations:** OpenCode, MCPHub, and Vesktop.
+- **Developer and document tools:** Rust formatting settings and a local Typst package.
+- **Utilities:** scripts in `bin/` for desktop actions and development workflows.
 
-- `nvim/` – shared Neovim config (Lazy, Mason, LSP, keymaps, options)
-- `scripts/arch/` – Linux install utilities, package/config manifests
-- `scripts/windows/` – Windows install utilities and package definitions
-- `hypr/`, `kitty/`, `yazi/`, etc. – app-specific dotfiles
+## Repository layout
 
-## Neovim Notes
+| Path | Purpose |
+| --- | --- |
+| `scripts/arch/` | Arch Linux installer, package groups, config/service lists, and shared helpers. |
+| `scripts/windows/` | Windows installer, Scoop package definitions, and PowerShell helpers. |
+| `nvim/` | Cross-platform Neovim configuration, plugins, and editor references. |
+| `powershell/` | PowerShell profile linked by the Windows installer. |
+| `fcitx5/`, `fish/`, `hypr/`, `kitty/` | Input method, shell, compositor, and terminal configuration. |
+| `rofi/`, `uwsm/`, `wayle/`, `yazi/` | Launcher, Wayland session, desktop shell, and file-manager configuration. |
+| `mcphub/`, `opencode/`, `vesktop/` | MCP, AI-agent, and Discord-client configuration. |
+| `bin/`, `wallpapers/` | Local utility scripts and desktop image assets. |
+| `rustfmt/`, `typst/` | Rust formatting configuration and a reusable local Typst package. |
 
-- Leader key is `<Space>`
-- Keymaps should include `desc`
-- Plugin versions are pinned in `nvim/lazy-lock.json`
+## Neovim
 
-Useful references:
+- The leader key is `<Space>`.
+- Add a `desc` to key mappings so their purpose is discoverable.
+- Plugin versions are pinned in [`nvim/lazy-lock.json`](nvim/lazy-lock.json).
+- See the [shortcut reference](nvim/shortcuts.md) and [requirements](nvim/requirements.md).
 
-- [Neovim shortcuts](./nvim/shortcuts.md)
+## Configuration conventions
 
-## Conventions
+- Keep managed configurations symlinked rather than copied.
+- On Arch, `DOT_CONFIGS` in [`scripts/arch/configurations.conf`](scripts/arch/configurations.conf) defines which directories are linked into `~/.config`.
+- The Windows installer currently links Neovim and the PowerShell profile; it does not install every Linux desktop configuration.
+- Keep the Catppuccin Mocha palette consistent across applications that use it.
+- Prefer XDG and environment-variable-based paths over machine-specific paths.
+- Keep real credentials out of committed configuration files.
 
-- Symlink, do not copy, managed configs
-- Linux managed config list is defined in `scripts/arch/configurations.conf` (`DOT_CONFIGS`)
-- Keep Catppuccin Mocha theme consistency across tools
-- Prefer environment/XDG paths over machine-specific hardcoded paths
+## Security
 
-## Security Notes
-
-- Windows installer executes external remote script content (`irm ... | iex`) via elevation
-- Review path and linking changes carefully before running installers
+The Windows installer downloads and executes the Chris Titus WinUtil script through `gsudo` with elevated privileges. Review that behavior and the remote source before running the installer. Both platform installers make system-level changes, so inspect package, service, and linking changes before use.
 
 ## Validation
 
-There is no dedicated automated test suite in this repo.
-Validate changes by running the relevant installer path for your platform.
-
+There is no dedicated automated test suite. For configuration changes, validate the affected application or script. Running an installer is a system-changing operation; use it only on a machine where those changes are intended.
