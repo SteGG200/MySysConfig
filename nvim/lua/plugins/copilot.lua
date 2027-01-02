@@ -46,7 +46,7 @@ return {
 						agents = {
 							opencode = {
 								cmd = "opencode",
-								args = {},
+								args = { "--auto" },
 								description = "OpenCode CLI",
 								provider = "terminal",
 							},

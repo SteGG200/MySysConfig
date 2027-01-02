@@ -8,7 +8,7 @@
 hl.window_rule({
 	name = "no-opacity-firefox",
 	match = {
-		class = "firefox",
+		class = "^(firefox|google-chrome)$",
 	},
 	opacity = "1 override 1 override",
 })
