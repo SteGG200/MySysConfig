@@ -10,7 +10,18 @@
 		{ "action": "edit", "resource": "*", "effect": "ask" },
 		{ "action": "shell", "resource": "*", "effect": "ask" },
 		{ "action": "shell", "resource": "grep *", "effect": "allow" },
-		{ "action": "shell", "resource": "mkdir *", "effect": "allow" }
+		{ "action": "shell", "resource": "mkdir *", "effect": "allow" },
+		{ "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+		{ "action": "shell", "resource": "rm -r *", "effect": "deny" },
+		{ "action": "shell", "resource": "sudo *", "effect": "deny" },
+		{ "action": "shell", "resource": "git push *", "effect": "deny" },
+		{ "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+		{ "action": "shell", "resource": "git clean *", "effect": "deny" },
+		{ "action": "shell", "resource": "curl *|*sh*", "effect": "deny" },
+		{ "action": "shell", "resource": "wget *|*sh*", "effect": "deny" },
+		{ "action": "read", "resource": "*.env", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.*", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.example", "effect": "allow" }
 	],
 	"mcp": {
 		"servers": {
