@@ -55,7 +55,7 @@ The installer uses Scoop to install packages, then links the shared Neovim confi
 - **Desktop and input:** Hyprland, UWSM, Wayle, Fcitx5, Rofi, and desktop wallpapers.
 - **Shell and terminal:** Fish and Kitty.
 - **File management:** Yazi.
-- **Application integrations:** OpenCode, MCPHub, and Vesktop.
+- **Application integrations:** OpenCode and Vesktop.
 - **Developer and document tools:** Rust formatting settings and a local Typst package.
 - **Utilities:** scripts in `bin/` for desktop actions and development workflows.
 
@@ -69,7 +69,7 @@ The installer uses Scoop to install packages, then links the shared Neovim confi
 | `powershell/` | PowerShell profile linked by the Windows installer. |
 | `fcitx5/`, `fish/`, `hypr/`, `kitty/` | Input method, shell, compositor, and terminal configuration. |
 | `rofi/`, `uwsm/`, `wayle/`, `yazi/` | Launcher, Wayland session, desktop shell, and file-manager configuration. |
-| `mcphub/`, `opencode/`, `vesktop/` | MCP, AI-agent, and Discord-client configuration. |
+| `opencode/`, `vesktop/` | AI-agent and Discord-client configuration. |
 | `bin/`, `wallpapers/` | Local utility scripts and desktop image assets. |
 | `rustfmt/`, `typst/` | Rust formatting configuration and a reusable local Typst package. |
 
