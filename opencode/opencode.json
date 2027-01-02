@@ -54,7 +54,15 @@
 			},
 			"graphify": {
 				"type": "local",
-				"command": ["graphify-mcp", "graphify-out/graph.json"]
+				"command": [
+					"uvx",
+					"--from",
+					"graphifyy",
+					"--with",
+					"mcp",
+					"graphify-mcp",
+					"graphify-out/graph.json"
+				]
 			}
 		}
 	},
